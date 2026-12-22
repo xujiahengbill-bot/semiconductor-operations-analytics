@@ -4,11 +4,11 @@
 
 This portfolio pairs that inventory analysis with a manufacturing data audit and a server RFQ comparison. All three are independent analyses of public information. No customer records or internal transactions are included.
 
-[Interactive dashboard](reports/dashboard.html) · [SQL views](sql/operations.sql) · [Python pipeline](src/build.py) · [Tests](tests/test_operations.py)
+**[Open live dashboard](https://xujiahengbill-bot.github.io/semiconductor-operations-analytics/)** · [SQL views](sql/operations.sql) · [Python pipeline](src/build.py) · [Tests](tests/test_operations.py)
 
-Download the repository and open `reports/dashboard.html` in a browser. The dashboard works offline. GitHub's source view displays the HTML code.
+Choose a fiscal year and a company, compare test cleaning rules, or filter server configurations. For offline use, download [dashboard.html](reports/dashboard.html) and open it in a browser.
 
-![Inventory comparison and decomposition for Microchip](reports/preview.png)
+[![Inventory comparison and decomposition for Microchip](reports/preview.png)](https://xujiahengbill-bot.github.io/semiconductor-operations-analytics/)
 
 ## 1 · Inventory and cost of sales
 
@@ -59,7 +59,7 @@ python3 src/build.py
 python3 -m unittest discover -s tests -v
 ```
 
-The build regenerates the dashboard and five CSVs in `reports/`. The preview image is an illustrative screenshot. The GitHub Actions workflow runs the tests and checks that regeneration leaves the reports unchanged.
+The build regenerates five CSVs and the offline dashboard in `reports/`. It writes the same dashboard to `docs/index.html` for GitHub Pages. The preview image is an illustrative screenshot. GitHub Actions runs the tests and checks that both copies reproduce exactly.
 
 The optional `python3 src/extract_sec.py` step regenerates the compact financial input from a local cache or [SEC Companyfacts](https://data.sec.gov/api/xbrl/companyfacts/CIK0000827054.json). For network access set `SEC_USER_AGENT` to an organization and maintained contact email and follow [SEC fair access guidance](https://www.sec.gov/about/developer-resources). The extraction date cutoff is fixed, and the script will stop if panel coverage changes. Keep the bundled snapshot to reproduce the published numbers.
 

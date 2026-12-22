@@ -93,12 +93,13 @@ def build():
             writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-    view = ROOT / "src/view.html"
-    if view.exists():
-        embed = json.dumps({k: v for k, v in result.items() if k != "signals"}, ensure_ascii=False)
-        (REPORTS / "dashboard.html").write_text(
-            view.read_text().replace("@@DATA@@", embed.replace("</", "<\\/"))
-        )
+    view = (ROOT / "src/view.html").read_text(encoding="utf-8")
+    embed = json.dumps({k: v for k, v in result.items() if k != "signals"}, ensure_ascii=False)
+    page = view.replace("@@DATA@@", embed.replace("</", "<\\/"))
+    # Publish just the self-contained dashboard, separate from data and source files.
+    (ROOT / "docs").mkdir(exist_ok=True)
+    for target in (REPORTS / "dashboard.html", ROOT / "docs/index.html"):
+        target.write_text(page, encoding="utf-8")
     return result
 
 
