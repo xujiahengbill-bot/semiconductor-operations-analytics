@@ -1,0 +1,5 @@
+accelerator,configurations,air_models,liquid_models,review
+8 x AMD Instinct MI355X,2,1,1,Multiple designs documented
+8 x NVIDIA B200,4,2,2,Multiple designs documented
+8 x NVIDIA B300,1,0,1,Only one design observed in sample
+8 x NVIDIA H100,3,2,1,Multiple designs documented
